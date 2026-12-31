@@ -17,8 +17,10 @@ type Message struct {
 
 	// 内容
 	Content string `json:"content"`
-	// 消息类型：0=纯文本，3=ARK卡片，103=引用消息
+	// 消息类型：0=纯文本，3=ARK卡片，103=引用消息，104=戳一戳
 	MessageType int `json:"message_type,omitempty"`
+	// 戳一戳事件内容，仅在 MessageType 为 MessageTypeNudge 时存在
+	Nudge *MessageNudge `json:"nudge,omitempty"`
 	// 引用消息时，被引用消息的详细信息
 	MsgElements []*MessageElement `json:"msg_elements,omitempty"`
 	// 发送时间
